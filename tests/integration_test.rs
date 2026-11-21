@@ -1,40 +1,31 @@
-use sigmaos_tools_signed::{PdfSignatureJob, SignatureField, Signer};
+//! Integration tests for sigmaos-tools-signed.
+
+use sigmaos_tools_signed::{PdfDocument, PlacedField, Rect, format_date, plan_update, serialize_update};
 
 #[test]
-fn test_sign_pdf_aaa() {
-    // Arrange
-    let signer = Signer {
-        name: "Alice".into(),
-        email: "alice@sigmaos.org".into(),
-        organization: None,
-    };
-    let mut job = PdfSignatureJob::new("/tmp/test.pdf", signer);
-    job.add_field(SignatureField {
-        page: 1,
-        x: 100.0,
-        y: 100.0,
-        width: 200.0,
-        height: 50.0,
-        field_name: "sig1".into(),
-    });
-    // Act
-    job.sign("2026-11-15T18:00:00Z").unwrap();
-    // Assert
-    assert!(job.is_signed());
-    assert_eq!(job.field_count(), 1);
+fn test_sign_workflow() {
+    let mut doc = PdfDocument::new(2);
+    for n in 1..=2 {
+        doc.page_mut(n).unwrap()
+            .add_field(PlacedField::signature(Rect { x: 50.0, y: 700.0, width: 200.0, height: 30.0 }, "Alice"))
+            .unwrap();
+    }
+    doc.validate().unwrap();
+    let plan = plan_update(&doc).unwrap();
+    assert!(plan.valid);
+    assert!(plan.new_objects >= 2);
+    let bytes = serialize_update(&plan.update);
+    assert!(bytes.contains("%%EOF"));
 }
 
 #[test]
-fn test_sign_without_fields_fails_aaa() {
-    // Arrange
-    let signer = Signer {
-        name: "Bob".into(),
-        email: "bob@sigmaos.org".into(),
-        organization: None,
-    };
-    let mut job = PdfSignatureJob::new("/tmp/test.pdf", signer);
-    // Act
-    let res = job.sign("2026-11-15T18:00:00Z");
-    // Assert
-    assert!(res.is_err());
+fn test_field_placement_validation() {
+    let mut doc = PdfDocument::new(1);
+    let bad = PlacedField::text(Rect { x: 500.0, y: 700.0, width: 200.0, height: 20.0 }, "x");
+    assert!(doc.page_mut(1).unwrap().add_field(bad).is_err());
+}
+
+#[test]
+fn test_date_formatting() {
+    assert_eq!(format_date(0), "1970-01-01");
 }

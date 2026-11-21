@@ -1,16 +1,16 @@
 [component]
 name = "SigmaOS-tools-signed"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 description = "SigmaOS Tools signed - Cryptographic PDF signing utility (omacom/signed parity)"
-upstream = []
+upstream = ["https://github.com/omacom/signed"]
 
 [contract]
-provides = ["component"]
+provides = ["pdf-fields", "appearance-streams", "incremental-update"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 12 tests pass (fields, appearance, update plan)"
 next_milestone = "Hardware and runtime integration"
