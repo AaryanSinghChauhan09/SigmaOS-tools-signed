@@ -3,8 +3,8 @@ name = "SigmaOS-tools-signed"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools signed - Cryptographic PDF signing utility (omacom/signed parity)"
-upstream = ["https://github.com/omacom/signed"]
+description = "SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/signed"]
 
 [contract]
 provides = ["pdf-fields", "appearance-streams", "incremental-update"]

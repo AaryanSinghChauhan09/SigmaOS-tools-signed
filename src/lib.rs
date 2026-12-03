@@ -1,6 +1,6 @@
 //! SigmaOS tools-signed component.
 //!
-//! Rust implementation of `omacom/signed`: sign PDFs and fill them with
+//! Rust implementation of `AaryanSinghChauhan09/signed`: sign PDFs and fill them with
 //! text and dates (upstream: QML/Qt PDF viewer/editor).
 //!
 //! This port implements the signing domain model: placed items (text,
