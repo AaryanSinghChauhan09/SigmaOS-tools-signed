@@ -33,7 +33,7 @@ pub struct UpdatePlan {
 /// existing ones and lays out appearance streams for each field.
 pub fn plan_update(doc: &PdfDocument) -> Result<UpdatePlan, crate::SignedError> {
     doc.validate()?;
-    let field_count = doc.field_count();
+    let _field_count = doc.field_count();
     // Object numbering: assume original has N objects; new objects start
     // after. We don't know N exactly — caller supplies via doc.original_len
     // only for offsets; object numbering uses a base of 1000 for the
