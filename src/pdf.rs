@@ -13,7 +13,10 @@ pub struct PageSize {
 
 impl Default for PageSize {
     fn default() -> Self {
-        Self { width: 612.0, height: 792.0 }
+        Self {
+            width: 612.0,
+            height: 792.0,
+        }
     }
 }
 
@@ -33,7 +36,12 @@ pub struct PdfPage {
 impl PdfPage {
     /// New blank page.
     pub fn new(number: usize, size: PageSize) -> Self {
-        Self { number, size, fields: Vec::new(), rotation: 0 }
+        Self {
+            number,
+            size,
+            fields: Vec::new(),
+            rotation: 0,
+        }
     }
 
     /// Add a field, validating bounds.
@@ -74,7 +82,9 @@ impl PdfDocument {
     /// New document with given page count.
     pub fn new(pages: usize) -> Self {
         Self {
-            pages: (1..=pages).map(|n| PdfPage::new(n, PageSize::default())).collect(),
+            pages: (1..=pages)
+                .map(|n| PdfPage::new(n, PageSize::default()))
+                .collect(),
             producer: "sigmaos-signed".into(),
             original_len: 0,
         }
@@ -113,7 +123,8 @@ impl PdfDocument {
                 let r = f.rect;
                 if r.x < 0.0 || r.y < 0.0 || r.right() > p.size.width || r.top() > p.size.height {
                     return Err(crate::SignedError::OutOfBounds(format!(
-                        "page {} field out of bounds", p.number
+                        "page {} field out of bounds",
+                        p.number
                     )));
                 }
             }
@@ -140,17 +151,51 @@ mod tests {
     #[test]
     fn test_add_field_bounds() {
         let mut p = PdfPage::new(1, PageSize::default());
-        let ok = PlacedField::text(Rect { x: 10.0, y: 10.0, width: 50.0, height: 12.0 }, "hi");
+        let ok = PlacedField::text(
+            Rect {
+                x: 10.0,
+                y: 10.0,
+                width: 50.0,
+                height: 12.0,
+            },
+            "hi",
+        );
         assert!(p.add_field(ok).is_ok());
-        let bad = PlacedField::text(Rect { x: 600.0, y: 700.0, width: 50.0, height: 12.0 }, "x");
+        let bad = PlacedField::text(
+            Rect {
+                x: 600.0,
+                y: 700.0,
+                width: 50.0,
+                height: 12.0,
+            },
+            "x",
+        );
         assert!(p.add_field(bad).is_err());
     }
 
     #[test]
     fn test_field_hit_test() {
         let mut p = PdfPage::new(1, PageSize::default());
-        p.add_field(PlacedField::text(Rect { x: 10.0, y: 10.0, width: 50.0, height: 12.0 }, "a")).unwrap();
-        p.add_field(PlacedField::signature(Rect { x: 10.0, y: 10.0, width: 50.0, height: 12.0 }, "b")).unwrap();
+        p.add_field(PlacedField::text(
+            Rect {
+                x: 10.0,
+                y: 10.0,
+                width: 50.0,
+                height: 12.0,
+            },
+            "a",
+        ))
+        .unwrap();
+        p.add_field(PlacedField::signature(
+            Rect {
+                x: 10.0,
+                y: 10.0,
+                width: 50.0,
+                height: 12.0,
+            },
+            "b",
+        ))
+        .unwrap();
         // Topmost (last added) wins.
         let f = p.field_at(20.0, 15.0).unwrap();
         assert_eq!(f.kind, FieldKind::Signature);

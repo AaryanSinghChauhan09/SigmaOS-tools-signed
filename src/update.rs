@@ -65,7 +65,8 @@ pub fn plan_update(doc: &PdfDocument) -> Result<UpdatePlan, crate::SignedError> 
     }
 
     // Signature placeholder object.
-    let sig_body = "<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached >>".to_string();
+    let sig_body =
+        "<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached >>".to_string();
     objects.push((obj_num, sig_body));
     xref.push((obj_num, offset));
     obj_num += 1;
@@ -84,7 +85,10 @@ pub fn plan_update(doc: &PdfDocument) -> Result<UpdatePlan, crate::SignedError> 
 /// Serialize an incremental update to bytes appended to the original.
 pub fn serialize_update(update: &IncrementalUpdate) -> String {
     let mut out = String::new();
-    out.push_str(&format!("%PDF-1.7 incremental\n% startxref at {}\n", update.start_offset));
+    out.push_str(&format!(
+        "%PDF-1.7 incremental\n% startxref at {}\n",
+        update.start_offset
+    ));
     for (num, body) in &update.objects {
         out.push_str(&format!("{} 0 obj\n{}\nendobj\n", num, body));
     }
@@ -116,7 +120,12 @@ mod tests {
         doc.page_mut(1)
             .unwrap()
             .add_field(PlacedField::signature(
-                Rect { x: 50.0, y: 700.0, width: 200.0, height: 30.0 },
+                Rect {
+                    x: 50.0,
+                    y: 700.0,
+                    width: 200.0,
+                    height: 30.0,
+                },
                 "Bob",
             ))
             .unwrap();

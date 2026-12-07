@@ -112,7 +112,13 @@ impl PlacedField {
         match &self.value {
             FieldValue::Text(s) | FieldValue::Signature(s) => s.clone(),
             FieldValue::Date(ts) => format_date(*ts),
-            FieldValue::Checked(b) => if *b { "X".into() } else { String::new() },
+            FieldValue::Checked(b) => {
+                if *b {
+                    "X".into()
+                } else {
+                    String::new()
+                }
+            }
         }
     }
 }
@@ -140,7 +146,12 @@ mod tests {
 
     #[test]
     fn test_rect_contains() {
-        let r = Rect { x: 10.0, y: 10.0, width: 100.0, height: 20.0 };
+        let r = Rect {
+            x: 10.0,
+            y: 10.0,
+            width: 100.0,
+            height: 20.0,
+        };
         assert!(r.contains(50.0, 15.0));
         assert!(!r.contains(200.0, 15.0));
     }

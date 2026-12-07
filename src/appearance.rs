@@ -55,7 +55,10 @@ impl AppearanceStream {
         let r = field.rect;
         let mut s = String::new();
         // Clip to rect.
-        s.push_str(&format!("q\n{} {} {} {} re W n\n", r.x, r.y, r.width, r.height));
+        s.push_str(&format!(
+            "q\n{} {} {} {} re W n\n",
+            r.x, r.y, r.width, r.height
+        ));
         // Optional border.
         if style.border {
             s.push_str("0 0 0 RG 0.5 w\n");
@@ -67,7 +70,10 @@ impl AppearanceStream {
         // Baseline: center vertically, slight left pad.
         let baseline_y = r.y + r.height / 2.0 - style.size * 0.35;
         s.push_str("BT\n");
-        s.push_str(&format!("{} {} {} rg\n", style.color.0, style.color.1, style.color.2));
+        s.push_str(&format!(
+            "{} {} {} rg\n",
+            style.color.0, style.color.1, style.color.2
+        ));
         s.push_str(&format!("/F1 {} Tf\n", style.size));
         // Center text horizontally (approx: width = len * size * 0.5).
         let approx_w = text.chars().count() as f64 * style.size * 0.5;
@@ -129,7 +135,12 @@ mod tests {
     #[test]
     fn test_appearance_generates_valid_ops() {
         let f = PlacedField::signature(
-            Rect { x: 50.0, y: 700.0, width: 200.0, height: 30.0 },
+            Rect {
+                x: 50.0,
+                y: 700.0,
+                width: 200.0,
+                height: 30.0,
+            },
             "Alice",
         );
         let app = AppearanceStream::for_field(&f);
@@ -147,7 +158,15 @@ mod tests {
 
     #[test]
     fn test_date_field_text() {
-        let f = PlacedField::date(Rect { x: 0.0, y: 0.0, width: 100.0, height: 20.0 }, 0);
+        let f = PlacedField::date(
+            Rect {
+                x: 0.0,
+                y: 0.0,
+                width: 100.0,
+                height: 20.0,
+            },
+            0,
+        );
         assert_eq!(f.render_text(), "1970-01-01");
     }
 }

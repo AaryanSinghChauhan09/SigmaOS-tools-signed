@@ -18,6 +18,6 @@ pub mod update;
 
 pub use appearance::{AppearanceStream, TextStyle};
 pub use error::SignedError;
-pub use field::{FieldKind, FieldValue, PlacedField, Rect, format_date};
+pub use field::{format_date, FieldKind, FieldValue, PlacedField, Rect};
 pub use pdf::{PdfDocument, PdfPage};
-pub use update::{IncrementalUpdate, UpdatePlan, plan_update, serialize_update};
+pub use update::{plan_update, serialize_update, IncrementalUpdate, UpdatePlan};
