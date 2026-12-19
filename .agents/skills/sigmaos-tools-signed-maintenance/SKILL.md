@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-signed-maintenance
-description: Maintain SigmaOS-tools-signed (system): SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
+description: "Maintain SigmaOS-tools-signed (system): SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)"
 ---
 
 # SigmaOS-tools-signed Maintenance & Parity Skill
