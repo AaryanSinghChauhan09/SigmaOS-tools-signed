@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `pdf-fields`, `appearance-streams`, `incremental-update`
 
+## CLI
+
+```
+usage: signed <pages> --signer <name> [--field page:kind:x,y,w,h[:text]] ...
+```
+
 ## Next milestone
 
 Hardware and runtime integration
