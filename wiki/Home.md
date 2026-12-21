@@ -4,7 +4,7 @@ SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/s
 
 ## Overview
 
-`SigmaOS-tools-signed` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-tools-signed` — SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
