@@ -4,7 +4,7 @@ SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/s
 
 ## Component contract
 
-- **Provides:** pdf-fields, appearance-streams, incremental-update
+- **Provides:** `pdf-fields`, `appearance-streams`, `incremental-update`
 - **Maturity:** Implemented
 - **Language:** rust
 
