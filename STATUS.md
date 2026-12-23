@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
+- **Description:** Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-tools-signed` · Version `0.1.0` · Kind `component` · Category `Components`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

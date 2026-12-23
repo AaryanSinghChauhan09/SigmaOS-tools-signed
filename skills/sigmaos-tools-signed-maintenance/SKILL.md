@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-signed` code, tests, manifests,
 |-------|-------|
 | **Name** | `SigmaOS-tools-signed` |
 | **Kebab** | `tools-signed` |
-| **Description** | SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity) |
+| **Description** | Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

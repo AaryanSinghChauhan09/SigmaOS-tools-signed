@@ -1,10 +1,10 @@
 # SigmaOS-tools-signed
 
-SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
+Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
 
 ## Overview
 
-`SigmaOS-tools-signed` — SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity). It follows the fleet-wide
+`SigmaOS-tools-signed` — Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

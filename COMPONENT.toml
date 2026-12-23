@@ -3,7 +3,7 @@ name = "SigmaOS-tools-signed"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)"
+description = "Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)"
 license = "GPL-3.0-or-later"
 upstream = ["https://github.com/AaryanSinghChauhan09/signed"]
 

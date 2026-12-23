@@ -1,6 +1,6 @@
 # SigmaOS-tools-signed Component Wiki
 
-SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
+Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
 
 ## Component contract
 

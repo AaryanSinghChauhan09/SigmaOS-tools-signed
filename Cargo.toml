@@ -3,7 +3,7 @@ name = "sigmaos-tools-signed"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)"
+description = "Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)"
 
 [lib]
 name = "sigmaos_tools_signed"

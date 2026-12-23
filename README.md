@@ -1,6 +1,6 @@
 # SigmaOS-tools-signed
 
-- **Description:** SigmaOS Tools signed - Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
+- **Description:** Cryptographic PDF signing utility (AaryanSinghChauhan09/signed parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 7 source file(s), ~879 non-empty LOC
 - **Tests:** `tests/` present
